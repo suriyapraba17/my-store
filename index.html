@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Store - E-Commerce Portal</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f9fa;
+      color: #333;
+    }
+    header {
+      background: #2c3e50;
+      color: white;
+      padding: 10px 0;
+      text-align: center;
+    }
+    nav ul {
+      display: flex;
+      justify-content: center;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+    nav a {
+      color: white;
+      margin: 0 15px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    nav a:hover {
+      color: #f1c40f;
+    }
+    section {
+      display: none;
+      padding: 30px;
+    }
+    section.active {
+      display: block;
+    }
+    .hero {
+      text-align: center;
+      padding: 60px;
+      background: linear-gradient(120deg, #3498db, #8e44ad);
+      color: white;
+    }
+    .btn {
+      background: #f1c40f;
+      padding: 10px 20px;
+      text-decoration: none;
+      border-radius: 5px;
+      color: #000;
+      font-weight: bold;
+    }
+    .product-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+      padding: 20px;
+    }
+    .product {
+      background: white;
+      border: 1px solid #ddd;
+      padding: 15px;
+      width: 250px;
+      text-align: center;
+      border-radius: 8px;
+    }
+    .product img {
+      width: 100%;
+      border-radius: 5px;
+    }
+    .form-container {
+      max-width: 400px;
+      margin: 20px auto;
+      background: white;
+      padding: 20px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    input, textarea, button {
+      width: 100%;
+      padding: 10px;
+      margin-top: 10px;
+    }
+    button {
+      background: #2c3e50;
+      color: white;
+      border: none;
+      cursor: pointer;
+      border-radius: 5px;
+    }
+    button:hover {
+      background: #34495e;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      background: #2c3e50;
+      color: white;
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>My Store</h1>
+    <nav>
+      <ul>
+        <li><a href="#" onclick="showSection('home')">Home</a></li>
+        <li><a href="#" onclick="showSection('products')">Products</a></li>
+        <li><a href="#" onclick="showSection('about')">About Us</a></li>
+        <li><a href="#" onclick="showSection('contact')">Contact Us</a></li>
+        <li><a href="#" onclick="showSection('login')">Login</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Home Section -->
+  <section id="home" class="active">
+    <div class="hero">
+      <h2>Welcome to My Store</h2>
+      <p>Your one-stop shop for everything you need!</p>
+      <a href="#" class="btn" onclick="showSection('products')">Shop Now</a>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products">
+    <h2 style="text-align:center;">Our Products</h2>
+    <div id="product-list" class="product-container"></div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+  <h2>About Us</h2>
+  <p>
+    Welcome to <strong>My Store</strong>, your trusted online shopping destination for high-quality products at the best prices. 
+    Founded with a vision to bring convenience, variety, and affordability to every customer, we aim to redefine your online shopping experience. 
+    Whether you’re looking for the latest gadgets, fashion essentials, home appliances, or accessories, we’ve got something for everyone.
+  </p>
+  <p>
+    At My Store, we believe in offering more than just products — we offer trust, reliability, and satisfaction. 
+    Every item in our collection is carefully selected to meet the highest standards of quality and performance. 
+    Our dedicated customer care team works round the clock to ensure that your shopping journey is smooth, secure, and enjoyable.
+  </p>
+  <p>
+    With fast delivery, safe payment options, and an easy return policy, My Store continues to serve thousands of happy customers across the country. 
+    We are constantly expanding our product range and improving our services to keep up with your evolving needs.
+  </p>
+  <p><strong>Thank you for choosing My Store — where quality meets convenience!</strong></p>
+</section>
+  <!-- Contact Section -->
+  <section id="contact">
+    <h2>Contact Us</h2>
+    <form class="form-container" onsubmit="alert('Message sent successfully!'); return false;">
+      <input type="text" placeholder="Your Name" required>
+      <input type="email" placeholder="Your Email" required>
+      <textarea placeholder="Your message or issue..." required></textarea>
+      <button type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Login Section -->
+  <section id="login">
+    <form id="loginForm" class="form-container">
+      <h2>User Login</h2>
+      <input type="email" id="loginEmail" placeholder="Email" required>
+      <input type="password" id="loginPassword" placeholder="Password" required>
+      <button type="submit">Login</button>
+      <p>Don't have an account? <a href="#" onclick="showSection('register')">Register here</a></p>
+    </form>
+  </section>
+
+  <!-- Register Section -->
+  <section id="register">
+    <form id="registerForm" class="form-container">
+      <h2>User Registration</h2>
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+      <button type="submit">Register</button>
+      <p>Already have an account? <a href="#" onclick="showSection('login')">Login here</a></p>
+    </form>
+  </section>
+
+  <footer>
+    <p>© 2025 My Store | All rights reserved.</p>
+  </footer>
+
+  <script>
+    // Navigation functionality
+    function showSection(id) {
+      document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+    }
+
+    // Product data
+    const products = [
+      { name: "Smartphone", description: "Latest model with high-end specs.", price: 699, image: "https://th.bing.com/th/id/OIP.42ljVeShgBkY8R-orEwNbwHaJQ?w=190&h=180&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" },
+      { name: "Laptop", description: "Powerful and portable for all needs.", price: 999, image: "https://th.bing.com/th/id/OIP.GzkUfefPr-85GqdwYpketAHaEu?w=151&h=150&c=6&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" },
+      { name: "Headphones", description: "Noise-cancelling wireless headphones.", price: 149, image: "https://th.bing.com/th/id/OIP.dDeevGn2cFcQVf6p5iMxIwHaIr?w=161&h=189&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" },
+      { name: "Smartwatch", description: "Track your fitness and stay connected.", price: 199, image: "https://th.bing.com/th/id/OIP.ReHv3AVr1yBVR-9Vl7-8hwHaHa?w=199&h=200&c=7&r=0&o=7&cb=ucfimg2&pid=1.7&rm=3&ucfimg=1" }
+    ];
+
+    // Display products
+    const container = document.getElementById('product-list');
+    products.forEach(p => {
+      container.innerHTML += `
+        <div class="product">
+          <img src="${p.image}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>${p.description}</p>
+          <p><strong>$${p.price}</strong></p>
+          <button>Add to Wishlist</button>
+          <button>Order Now</button>
+        </div>
+      `;
+    });
+
+    // Validation - Registration
+    document.getElementById('registerForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const username = document.getElementById('username').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const password = document.getElementById('password').value.trim();
+      const confirmPassword = document.getElementById('confirmPassword').value.trim();
+
+      if (username.length < 3) return alert('Username must be at least 3 characters.');
+      if (!email.includes('@')) return alert('Enter a valid email.');
+      if (password.length < 6) return alert('Password must be at least 6 characters.');
+      if (password !== confirmPassword) return alert('Passwords do not match.');
+      alert('Registration successful!');
+      showSection('login');
+    });
+
+    // Validation - Login
+    document.getElementById('loginForm')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const email = document.getElementById('loginEmail').value.trim();
+      const password = document.getElementById('loginPassword').value.trim();
+      if (!email.includes('@')) return alert('Enter a valid email.');
+      if (password.length < 6) return alert('Password too short.');
+      alert('Login successful!');
+      showSection('products');
+    });
+  </script>
+</body>
+</html>
